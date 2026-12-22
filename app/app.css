@@ -2,10 +2,20 @@
 
 @theme {
   --font-main: "Helvetica Neue", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-bg-primary: #F3F3F3;
+  --color-bg-secondary: #FBFBFB;
+  --color-main: #11101C;
+  --color-tomato: #F03F3B;
+  --color-label: #8A8A89;
+  --color-star: #FFC531;
+  --color-green: #38CD3E;
 }
 
 body {
   font-family: var(--font-main);
+  background-color: var(--color-bg-primary);
+  color: var(--color-main);
 }
 
 /* html,
