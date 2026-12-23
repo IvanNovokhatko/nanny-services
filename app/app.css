@@ -12,9 +12,13 @@
   --color-green: #38CD3E;
 }
 
+*:focus {
+  outline: none;
+}
+
 body {
   font-family: var(--font-main);
-  background-color: var(--color-bg-primary);
+  background-color: var(--color-star);
   color: var(--color-main);
 }
 

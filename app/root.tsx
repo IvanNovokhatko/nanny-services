@@ -7,10 +7,12 @@ import {
   ScrollRestoration,
 } from "react-router";
 
+import spriteHref from "~/assets/icons.svg?no-inline";
 import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "preload", href: spriteHref, as: "image", type: "image/svg+xml" },
   {
     rel: "preconnect",
     href: "https://cdnfonts.com",

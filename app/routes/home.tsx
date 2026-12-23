@@ -1,4 +1,5 @@
 import type { Route } from "./+types/home";
+import Header from "~/components/Header/Header";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -9,6 +10,8 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Home() {
   return (
-    <></>
+    <>
+      <Header />
+    </>
   );
 }
