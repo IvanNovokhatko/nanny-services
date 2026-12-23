@@ -1,5 +1,6 @@
 import type { Route } from "./+types/home";
 import Header from "~/components/Header/Header";
+import Hero from "~/components/Hero/Hero";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -11,7 +12,10 @@ export function meta({}: Route.MetaArgs) {
 export default function Home() {
   return (
     <>
-      <Header />
+        <div className="relative mx-8 my-8 h-[calc(100dvh-64px)] bg-tomato rounded-[30px] overflow-hidden">
+          <Header />
+          <Hero />
+        </div>
     </>
   );
 }

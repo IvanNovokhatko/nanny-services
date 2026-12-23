@@ -7,7 +7,7 @@ export default function Header() {
 
     return (
         <>
-            <header className={`text-bg-secondary font-normal leading-[1.25] ${pathname === "/" ? "bg-transparent border-b border-bg-secondary/40" : "bg-tomato"}`}>
+            <header className={`text-bg-secondary font-normal leading-[1.25] ${pathname === "/" ? "fixed z-10 w-[calc(100%-64px)] border-b border-bg-secondary/40" : "bg-tomato"}`}>
                 <div className="flex justify-between items-center mx-auto w-full max-w-[1184px] h-22">
                     <Link to="/" className="text-2xl/[1.17] hover:opacity-80 focus:opacity-80 transition-opacity duration-250 ease-in-out">Nanny.Services</Link>
 

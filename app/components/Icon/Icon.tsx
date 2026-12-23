@@ -2,7 +2,7 @@ import type { SVGProps } from "react";
 import spriteHref from "~/assets/icons.svg?no-inline";
 
 interface IconProps extends SVGProps<SVGSVGElement> {
-  name: "icon-user"; // <<< Update later
+  name: "icon-user" | "icon-check" | "icon-arrow";
 }
 
 export function Icon({ name, ...props }: IconProps) {

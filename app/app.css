@@ -18,7 +18,7 @@
 
 body {
   font-family: var(--font-main);
-  background-color: var(--color-star);
+  background-color: var(--color-bg-primary);
   color: var(--color-main);
 }
 
