@@ -8,6 +8,7 @@ import {
 } from "react-router";
 
 import spriteHref from "~/assets/icons.svg?no-inline";
+import { Toaster } from 'sonner';
 import type { Route } from "./+types/root";
 import "./app.css";
 
@@ -34,6 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <Toaster />
         <ScrollRestoration />
         <Scripts />
       </body>
