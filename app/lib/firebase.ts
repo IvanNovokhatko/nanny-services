@@ -8,7 +8,8 @@ const firebaseConfig = {
   storageBucket: "nannies-services-32867.firebasestorage.app",
   messagingSenderId: "561160064961",
   appId: "1:561160064961:web:ad3809a2c1035e29ece940",
-  measurementId: "G-XCCDLW72YW"
+  measurementId: "G-XCCDLW72YW",
+  databaseURL: "https://nannies-services-32867-default-rtdb.europe-west1.firebasedatabase.app",
 };
 
 const app = initializeApp(firebaseConfig);

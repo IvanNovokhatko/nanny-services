@@ -1,6 +1,6 @@
 interface LoadMoreProps {
-  onLoadMore?: () => void; 
-  isLoading?: boolean; // <<< remove ? for both
+  onLoadMore: () => void; 
+  isLoading: boolean;
 }
 
 export default function LoadMore({ onLoadMore, isLoading }: LoadMoreProps) {

@@ -2,6 +2,9 @@ import type { Route } from "../+types/home";
 import Filters from "~/components/Filters/Filters";
 import NannyList from "~/components/NannyList/NannyList";
 import LoadMore from "~/components/LoadMore/LoadMore";
+import { useState, useEffect } from "react";
+import type { Nanny } from "~/types/nanny";
+import { getNannies } from "~/lib/api";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -11,90 +14,51 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Nannies() {
-  const nannyExample = [
-    {
-    name: "Anna Shevchenko",
-    avatar_url: "https://ftp.goit.study/img/avatars/23.jpg",
-    birthday: "1996-04-10T22:25:57.010+00:00",
-    experience: "5 years",
-    reviews: [
-      {
-        reviewer: "Olga K.",
-        rating: 5,
-        comment: "Anna is wonderful! My kids loved her and she was always punctual."
-      },
-      {
-        reviewer: "Petr S.",
-        rating: 4,
-        comment: "She's great, but sometimes she had to reschedule on short notice."
+  const [nannies, setNannies] = useState<Nanny[]>([]);
+  const [filter, setFilter] = useState<string | null>("a to z");
+  const [hasMore, setHasMore] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
+  
+  const PER_PAGE = 3;
+
+  useEffect(() => {
+    let ignore = false;
+
+    setIsLoading(true);
+    getNannies(PER_PAGE, filter, null).then((data) => {
+      if (!ignore) {
+        setNannies(data);
+        setHasMore(data.length === PER_PAGE);
+        setIsLoading(false);
       }
-    ],
-    education: "Bachelor's in Early Childhood Education, First Aid Certified",
-    kids_age: "1 to 6 years old",
-    price_per_hour: 15,
-    location: "Kyiv, Ukraine",
-    about: "I love children and have been working with them for over 5 years. I believe in creating a positive and nurturing environment for kids. I also love outdoor activities and crafts.",
-    characters: ["patient", "energetic", "creative", "punctual"],
-    rating: 4.5
-    },
-    {
-    name: "Anna Shevchenko",
-    avatar_url: "https://ftp.goit.study/img/avatars/23.jpg",
-    birthday: "1996-04-10T22:25:57.010+00:00",
-    experience: "5 years",
-    reviews: [
-      {
-        reviewer: "Olga K.",
-        rating: 5,
-        comment: "Anna is wonderful! My kids loved her and she was always punctual."
-      },
-      {
-        reviewer: "Petr S.",
-        rating: 4,
-        comment: "She's great, but sometimes she had to reschedule on short notice."
-      }
-    ],
-    education: "Bachelor's in Early Childhood Education, First Aid Certified",
-    kids_age: "1 to 6 years old",
-    price_per_hour: 15,
-    location: "Kyiv, Ukraine",
-    about: "I love children and have been working with them for over 5 years. I believe in creating a positive and nurturing environment for kids. I also love outdoor activities and crafts.",
-    characters: ["patient", "energetic", "creative", "punctual"],
-    rating: 4.5
-    },
-    {
-    name: "Anna Shevchenko",
-    avatar_url: "https://ftp.goit.study/img/avatars/23.jpg",
-    birthday: "1996-04-10T22:25:57.010+00:00",
-    experience: "5 years",
-    reviews: [
-      {
-        reviewer: "Olga K.",
-        rating: 5,
-        comment: "Anna is wonderful! My kids loved her and she was always punctual."
-      },
-      {
-        reviewer: "Petr S.",
-        rating: 4,
-        comment: "She's great, but sometimes she had to reschedule on short notice."
-      }
-    ],
-    education: "Bachelor's in Early Childhood Education, First Aid Certified",
-    kids_age: "1 to 6 years old",
-    price_per_hour: 15,
-    location: "Kyiv, Ukraine",
-    about: "I love children and have been working with them for over 5 years. I believe in creating a positive and nurturing environment for kids. I also love outdoor activities and crafts.",
-    characters: ["patient", "energetic", "creative", "punctual"],
-    rating: 4.5
-    }
-  ];
+    });
+
+    return () => { ignore = true; };
+  }, [filter]);
+
+  const handleLoadMore = async () => {
+    setIsLoading(true);
+
+    const lastNanny = nannies[nannies.length - 1] || null;
+    const data = await getNannies(PER_PAGE, filter, lastNanny);
+
+    setNannies((n) => [...n, ...data]);
+    setHasMore(data.length === PER_PAGE);
+    setIsLoading(false);
+  };
 
   return (
     <>
       <section className="mx-auto my-16 w-full max-w-[1184px]">
-        <Filters />
-        <NannyList nannies={nannyExample} />
-        <LoadMore />
+        <Filters setFilter={setFilter} />
+        {nannies.length === 0 ? (
+          <p className="my-6 text-center font-medium text-lg/[1.33]">
+            {isLoading ? "Loading..." : "No nannies found"}
+          </p>
+        ) : (
+          <NannyList nannies={nannies} />
+        )}
+        {hasMore && <LoadMore onLoadMore={handleLoadMore} isLoading={isLoading} />}
       </section>
     </>
   );
