@@ -22,6 +22,10 @@ body {
   color: var(--color-main);
 }
 
+li {
+  list-style: none;
+}
+
 /* html,
 body {
   @apply bg-white dark:bg-gray-950;
