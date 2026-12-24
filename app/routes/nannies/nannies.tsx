@@ -1,6 +1,7 @@
 import type { Route } from "../+types/home";
 import Filters from "~/components/Filters/Filters";
 import NannyList from "~/components/NannyList/NannyList";
+import LoadMore from "~/components/LoadMore/LoadMore";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -93,6 +94,7 @@ export default function Nannies() {
       <section className="mx-auto my-16 w-full max-w-[1184px]">
         <Filters />
         <NannyList nannies={nannyExample} />
+        <LoadMore />
       </section>
     </>
   );
