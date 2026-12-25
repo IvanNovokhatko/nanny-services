@@ -1,4 +1,5 @@
 import type { Nanny } from "~/types/nanny";
+import AppointmentForm from "../AppointmentForm/AppointmentForm";
 import { Icon } from "../Icon/Icon";
 import { useState } from "react";
 
@@ -104,7 +105,9 @@ export default function NannyCard({ nanny }: NannyCardProps) {
                                 </li>)}
                             </ul>
 
-                            <button type="button" className="flex justify-center items-center mt-12 w-[215px] h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato transition-colors duration-250 ease-in-out">Make an appointment</button>
+                            {/* <button type="button" className="flex justify-center items-center mt-12 w-[215px] h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato transition-colors duration-250 ease-in-out">Make an appointment</button> */}
+
+                            <AppointmentForm nanny={nanny} />
                         </div>
                     </div>
                 </div>
