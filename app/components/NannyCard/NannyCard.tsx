@@ -2,6 +2,8 @@ import type { Nanny } from "~/types/nanny";
 import AppointmentForm from "../AppointmentForm/AppointmentForm";
 import { Icon } from "../Icon/Icon";
 import { useState } from "react";
+import { useAuth } from "~/components/AuthProvider/AuthProvider";
+import { toast } from "sonner";
 
 interface NannyCardProps {
     nanny: Nanny;
@@ -9,6 +11,21 @@ interface NannyCardProps {
 
 export default function NannyCard({ nanny }: NannyCardProps) {
     const [expanded, setExpanded] = useState(false);
+    const { user, favoriteIds, toggleFavorite } = useAuth();
+
+    async function handleFavoriteToggle() {
+        if (!user) {
+            toast.error("Log in to add nannies to your favorites.");
+            return;
+        }
+        if (!nanny.id) return;
+
+        try {
+            await toggleFavorite(nanny.id);
+        } catch {
+            toast.error("Unable to update favorites. Please try again.");
+        }
+    }
     
     function calculateAge(birthday: string): number {
         const birthDate = new Date(birthday);
@@ -56,8 +73,8 @@ export default function NannyCard({ nanny }: NannyCardProps) {
 
                             <p>Price / 1 hour: <span className="text-green">{nanny.price_per_hour}$</span></p>
 
-                            <button className="ml-8 hover:text-tomato focus:text-tomato transition-colors duration-250 ease-in-out">
-                                <Icon name="icon-heart" className="w-[26px] h-[26px] fill-current" />
+                            <button type="button" onClick={handleFavoriteToggle} aria-label={favoriteIds.includes(nanny.id ?? "") ? "Remove from favorites" : "Add to favorites"} aria-pressed={favoriteIds.includes(nanny.id ?? "")} className={`ml-8 transition-colors duration-250 ease-in-out ${favoriteIds.includes(nanny.id ?? "") ? "text-tomato" : "hover:text-tomato focus:text-tomato"}`}>
+                                <Icon name={favoriteIds.includes(nanny.id ?? "") ? "icon-heart-filled" : "icon-heart"} className="w-[26px] h-[26px]" />
                             </button>
                         </div>
                     </div>
@@ -104,8 +121,6 @@ export default function NannyCard({ nanny }: NannyCardProps) {
                                     <p className="text-main/50 font-normal leading-[1.25]">{review.comment}</p>
                                 </li>)}
                             </ul>
-
-                            {/* <button type="button" className="flex justify-center items-center mt-12 w-[215px] h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato transition-colors duration-250 ease-in-out">Make an appointment</button> */}
 
                             <AppointmentForm nanny={nanny} />
                         </div>
