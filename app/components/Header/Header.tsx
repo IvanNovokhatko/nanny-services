@@ -1,9 +1,25 @@
 import { Link } from "react-router";
 import { Icon } from "../Icon/Icon";
 import { useLocation } from "react-router";
+import { Button } from "~/components/ui/button";
+import { useAuth } from "~/components/AuthProvider/AuthProvider";
+import { logoutUser } from "~/lib/api";
+import LoginForm from "~/components/LoginForm/LoginForm";
+import RegistrationForm from "~/components/RegistrationForm/RegistrationForm";
+import { toast } from "sonner";
 
 export default function Header() {
     const { pathname } = useLocation();
+    const { user, loading } = useAuth();
+
+    async function handleLogout() {
+        try {
+            await logoutUser();
+            toast.success("You have been logged out.");
+        } catch {
+            toast.error("Unable to log out. Please try again.");
+        }
+    }
 
     return (
         <>
@@ -16,24 +32,28 @@ export default function Header() {
                         <Link to="/nannies" className="relative hover:opacity-80 focus:opacity-80 transition-opacity duration-250 ease-in-out">Nannies
                             {pathname === "/nannies" ? <span className="absolute w-2 h-2 -bottom-[10px] right-[calc(50%-4px)] bg-bg-secondary rounded-full"></span> : ""}
                         </Link>
-                        {pathname !== "/" && <Link to="/favorites" className=" relative hover:opacity-80 focus:opacity-80 transition-opacity duration-250 ease-in-out">Favorites
+                        {user && pathname !== "/" && <Link to="/favorites" className=" relative hover:opacity-80 focus:opacity-80 transition-opacity duration-250 ease-in-out">Favorites
                             {pathname === "/favorites" ? <span className="absolute w-2 h-2 -bottom-[10px] right-[calc(50%-4px)] bg-bg-secondary rounded-full"></span> : ""}
                         </Link>}
                     </nav>
                     
-                    <div className={`flex gap-2 ${pathname === "/" ? "ml-[92px]" : ""}`}>
-                        <button className="flex justify-center items-center w-[124px] h-12 border border-bg-secondary/40 rounded-[30px] hover:bg-bg-secondary hover:text-tomato focus:bg-bg-secondary focus:text-tomato transition-colors duration-250 ease-in-out">Log In</button>
-                        <button className={`flex justify-center items-center w-[168px] h-12 bg-tomato rounded-[30px] hover:bg-bg-secondary hover:text-tomato focus:bg-bg-secondary focus:text-tomato transition-colors duration-250 ease-in-out ${pathname === "/" ? "" : "border border-bg-secondary/40"}`}>Registration</button>
-                    </div>
-
-                    <div className={`hidden flex gap-6 ${pathname === "/" ? "ml-[92px]" : ""}`}>
-                        <div className="flex gap-[14px] items-center">
-                            <div className="flex justify-center items-center w-10 h-10 bg-bg-secondary text-tomato rounded-[10px]">
-                                <Icon name="icon-user" className="w-6 h-6 fill-current" />
+                    <div className={`flex w-[303px] shrink-0 justify-end ${pathname === "/" ? "ml-[92px]" : ""}`}>
+                    {loading ? <p>Loading...</p> : user ? (
+                        <div className="flex items-center gap-6">
+                            <div className="flex items-center gap-[14px]">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-bg-secondary text-tomato">
+                                    <Icon name="icon-user" className="h-6 w-6 fill-current" />
+                                </div>
+                                <p className="text-lg/[1.11]">{user.displayName || "User"}</p>
                             </div>
-                            <p className="text-lg/[1.11]">Ilona</p>
+                            <Button variant="default" onClick={handleLogout} className="h-12 w-[134px] rounded-[30px] border border-bg-secondary/40 bg-transparent px-6 text-bg-secondary hover:bg-bg-secondary hover:text-tomato focus:bg-bg-secondary focus:text-tomato">Log out</Button>
                         </div>
-                        <button className="flex justify-center items-center w-[134px] h-12 border border-bg-secondary/40 rounded-[30px] hover:bg-bg-secondary hover:text-tomato focus:bg-bg-secondary focus:text-tomato transition-colors duration-250 ease-in-out">Log out</button>
+                    ) : (
+                        <div className="flex gap-2">
+                            <LoginForm />
+                            <RegistrationForm />
+                        </div>
+                    )}
                     </div>
                 </div>
             </header>

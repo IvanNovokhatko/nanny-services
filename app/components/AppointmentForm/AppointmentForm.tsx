@@ -108,9 +108,9 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
                 form.reset();
             }
         }}>
-        <form id="appointment-form" onSubmit={form.handleSubmit(onSubmit)}>
           <DialogTrigger render={<Button variant="default" className="flex justify-center items-center mt-12 w-full max-w-[215px] h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato transition-colors duration-250 ease-in-out rounded-[30px]">Make an appointment</Button>} />
           <DialogContent className="w-150 sm:max-w-none max-h-[90vh] overflow-y-auto no-scrollbar">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-10">
             <DialogHeader>
               <DialogTitle>Make an appointment with a babysitter</DialogTitle>
               <DialogDescription className="w-full max-w-[472px]">
@@ -277,9 +277,9 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
               />
               
             </FieldGroup>
-            <Button form="appointment-form" type="submit" className="flex w-full justify-center items-center h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato transition-colors duration-250 ease-in-out">Send</Button>
+            <Button type="submit" className="flex w-full justify-center items-center h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato transition-colors duration-250 ease-in-out">Send</Button>
+            </form>
           </DialogContent>
-        </form>
       </Dialog>
     </>
   );
