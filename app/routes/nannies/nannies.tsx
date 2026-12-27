@@ -9,7 +9,7 @@ import { getNannies } from "~/lib/api";
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "Nannies" },
-    { name: "description", content: "Welcome to Nannies! Beware, they will eat your kid alive!" }, // <<< To be changed
+    { name: "description", content: "Browse and filter experienced nannies to find the right caregiver for your family." },
   ];
 }
 

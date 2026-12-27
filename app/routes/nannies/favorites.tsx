@@ -11,7 +11,7 @@ import type { Nanny } from "~/types/nanny";
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "Favorite Nannies" },
-    { name: "description", content: "Your favorite nannies." },
+    { name: "description", content: "View and manage the nannies you have saved as favorites." },
   ];
 }
 
