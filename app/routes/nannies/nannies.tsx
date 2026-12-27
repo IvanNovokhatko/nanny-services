@@ -49,7 +49,7 @@ export default function Nannies() {
 
   return (
     <>
-      <section className="mx-auto my-16 w-full max-w-[1184px]">
+      <section className="mx-auto my-16 w-full max-w-[1184px] max-laptop:px-4">
         <Filters setFilter={setFilter} />
         {nannies.length === 0 ? (
           <p className="my-6 text-center font-medium text-lg/[1.33]">

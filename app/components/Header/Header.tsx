@@ -30,14 +30,14 @@ export default function Header() {
                     <nav className={`flex gap-10 font-light max-mobile:flex-col max-mobile:gap-3 ${pathname === "/" ? "ml-auto max-laptop:ml-0" : ""}`}>
                         <Link to="/" className="hover:opacity-80 focus:opacity-80 active:opacity-80 transition-opacity duration-250 ease-in-out">Home</Link>
                         <Link to="/nannies" className="relative hover:opacity-80 focus:opacity-80 active:opacity-80 transition-opacity duration-250 ease-in-out">Nannies
-                            {pathname === "/nannies" ? <span className="absolute w-2 h-2 -bottom-[10px] right-[calc(50%-4px)] bg-bg-secondary rounded-full"></span> : ""}
+                            {pathname === "/nannies" ? <span className="absolute w-2 h-2 -bottom-[10px] right-[calc(50%-4px)] bg-bg-secondary rounded-full max-mobile:bottom-[6px] max-mobile:-right-3"></span> : ""}
                         </Link>
                         {user && pathname !== "/" && <Link to="/favorites" className=" relative hover:opacity-80 focus:opacity-80 active:opacity-80 transition-opacity duration-250 ease-in-out">Favorites
-                            {pathname === "/favorites" ? <span className="absolute w-2 h-2 -bottom-[10px] right-[calc(50%-4px)] bg-bg-secondary rounded-full"></span> : ""}
+                            {pathname === "/favorites" ? <span className="absolute w-2 h-2 -bottom-[10px] right-[calc(50%-4px)] bg-bg-secondary rounded-full max-mobile:bottom-[5px] max-mobile:-right-3"></span> : ""}
                         </Link>}
                     </nav>
                     
-                    <div className={`flex w-[303px] shrink-0 justify-end ${pathname === "/" ? "ml-[92px] max-laptop:ml-[10px] max-tablet:ml-0 max-mobile:justify-center max-laptop:w-auto" : ""}`}>
+                    <div className={`flex w-[303px] shrink-0 justify-end max-laptop:w-auto ${pathname === "/" ? "ml-[92px] max-laptop:ml-[10px] max-tablet:ml-0 max-mobile:justify-center" : ""}`}>
                     {loading ? <p>Loading...</p> : user ? (
                         <div className="flex items-center gap-6 max-mobile:flex-col max-mobile:gap-3">
                             <div className="flex items-center gap-[14px]">
