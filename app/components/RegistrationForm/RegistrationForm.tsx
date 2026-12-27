@@ -47,7 +47,7 @@ export default function RegistrationForm() {
         setShowPassword(false);
       }
     }}>
-      <DialogTrigger render={<Button variant="default" className={`h-12 w-full max-w-[171px] rounded-[30px] ${pathname === "/" ? "border-0" : "border border-bg-secondary/40"} bg-tomato px-8 py-[14px] leading-[1.25] tracking-tight text-bg-secondary hover:bg-bg-secondary hover:text-tomato focus:bg-bg-secondary focus:text-tomato active:border-bg-secondary/40 active:bg-transparent active:text-bg-secondary`}>Registration</Button>} />
+      <DialogTrigger render={<Button variant="default" className={`h-12 w-full max-w-[171px] rounded-[30px] ${pathname === "/" ? "border-0 max-laptop:border max-laptop:border-bg-secondary/40" : "border border-bg-secondary/40"} bg-tomato px-8 py-[14px] leading-[1.25] tracking-tight text-bg-secondary hover:bg-bg-secondary hover:text-tomato focus:bg-bg-secondary focus:text-tomato active:border-bg-secondary/40 active:bg-transparent active:text-bg-secondary`}>Registration</Button>} />
       <DialogContent className="w-[566px] sm:max-w-none max-h-[90vh] overflow-y-auto no-scrollbar">
         <DialogHeader>
           <DialogTitle>Registration</DialogTitle>
