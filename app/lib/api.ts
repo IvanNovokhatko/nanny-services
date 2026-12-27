@@ -23,13 +23,13 @@ export async function getNannies(PER_PAGE: number, filter: string | null, last?:
         q = hasLast ? query(dbRef, orderByChild('price_per_hour'), startAfter(last.price_per_hour, last.id), limitToFirst(PER_PAGE))
           : query(dbRef, orderByChild('price_per_hour'), startAt(10), limitToFirst(PER_PAGE));
         break
-      case 'popular':
-        q = hasLast ? query(dbRef, orderByChild('rating'), startAfter(last.rating, last.id), limitToFirst(PER_PAGE))
-          : query(dbRef, orderByChild('rating'), startAt(4.5), limitToFirst(PER_PAGE));
-        break
       case 'not popular':
-        q = hasLast ? query(dbRef, orderByChild('rating'), startAfter(last.rating, last.id), endAt(4.4), limitToFirst(PER_PAGE))
-          : query(dbRef, orderByChild('rating'), endAt(4.4), limitToFirst(PER_PAGE));
+        q = hasLast ? query(dbRef, orderByChild('rating'), startAfter(last.rating, last.id), limitToFirst(PER_PAGE))
+          : query(dbRef, orderByChild('rating'), limitToFirst(PER_PAGE));
+        break
+      case 'popular':
+        q = hasLast ? query(dbRef, orderByChild('rating'), endBefore(last.rating, last.id), limitToLast(PER_PAGE))
+          : query(dbRef, orderByChild('rating'), limitToLast(PER_PAGE));
         break
       case 'show all':
         q = hasLast ? query(dbRef, orderByKey(), startAfter(last.id ?? ''), limitToFirst(PER_PAGE))
@@ -50,7 +50,7 @@ export async function getNannies(PER_PAGE: number, filter: string | null, last?:
 
     snapshot.forEach((child) => { items.push({ id: child.key, ...child.val() } as Nanny); });
 
-    if (filter === 'z to a') items.reverse();
+    if (filter === 'z to a' || filter === 'popular') items.reverse();
 
     return items;
     
@@ -116,11 +116,11 @@ export async function getFavoriteNannies(
     case "greater than 10":
       items = items.filter((nanny) => nanny.price_per_hour >= 10).sort((a, b) => a.price_per_hour - b.price_per_hour);
       break;
-    case "popular":
-      items = items.filter((nanny) => nanny.rating >= 4.5).sort((a, b) => a.rating - b.rating);
-      break;
     case "not popular":
-      items = items.filter((nanny) => nanny.rating <= 4.4).sort((a, b) => a.rating - b.rating);
+      items.sort((a, b) => a.rating - b.rating);
+      break;
+    case "popular":
+      items.sort((a, b) => b.rating - a.rating);
       break;
     case "show all":
       break;

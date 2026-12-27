@@ -34,7 +34,7 @@ export default function Filters({ setFilter }:FiltersProps) {
                     <SelectContent alignItemWithTrigger={false} className="mt-1 py-[4px] px-[8px] text-select bg-white ring-0 rounded-[14px] shadow-[0_20px_69px_0_rgba(0,0,0,0.07)] [&_svg]:hidden">
                         <SelectGroup>
                         {items.map((item) => (
-                            <SelectItem key={item.value} value={item.value} className="cursor-pointer leading-[1.25] text-base text-main/30 focus:bg-white focus:text-main data-[selected]:text-main transition-colors duration-250 ease-in-out">
+                            <SelectItem key={item.value} value={item.value} className="cursor-pointer leading-[1.25] text-base text-main/30 focus:bg-white focus:text-main active:bg-white active:text-main data-[selected]:text-main transition-colors duration-250 ease-in-out">
                             {item.label}
                             </SelectItem>
                         ))}

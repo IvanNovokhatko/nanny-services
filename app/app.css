@@ -15,6 +15,10 @@
   --color-label: #8A8A89;
   --color-star: #FFC531;
   --color-green: #38CD3E;
+
+  --breakpoint-laptop: 1440px;
+  --breakpoint-tablet: 1024px;
+  --breakpoint-mobile: 768px;
 }
 
 *:focus {
@@ -30,15 +34,6 @@ body {
 li {
   list-style: none;
 }
-
-/* html,
-body {
-  @apply bg-white dark:bg-gray-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
-} */
 
 @theme inline {
   --font-heading: var(--font-sans);

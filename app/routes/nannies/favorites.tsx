@@ -11,7 +11,7 @@ import type { Nanny } from "~/types/nanny";
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "Favorite Nannies" },
-    { name: "description", content: "Your favorite nannies." },
+    { name: "description", content: "View and manage the nannies you have saved as favorites." },
   ];
 }
 
@@ -59,7 +59,7 @@ export default function Favorites() {
   }
 
   return (
-    <section className="mx-auto my-16 w-full max-w-[1184px]">
+    <section className="mx-auto my-16 w-full max-w-[1184px] max-laptop:px-4">
       <Filters setFilter={handleFilterChange} />
       {isLoading && nannies.length === 0 ? (
         <p className="my-6 text-center font-medium text-lg/[1.33]">Loading...</p>

@@ -1,87 +1,81 @@
-# Welcome to React Router!
+<div align="center">
 
-A modern, production-ready template for building full-stack React applications using React Router.
+# Nanny.Services
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+**A simple way to find trusted childcare for your family.**
 
-## Features
+Browse nanny profiles, compare their experience and ratings, and save your favorites in one place.
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+[View the Figma design](https://www.figma.com/design/IHpBKANkGCyEq0aEZXJdKp/Nanny-Sevices--Copy-?node-id=0-1&p=f&t=iWbdGWFRpaJipTMw-0)
 
-## Getting Started
-
-### Installation
-
-Install the dependencies:
-
-```bash
-npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
-npm run dev
-```
-
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+</div>
 
 ---
 
-Built with ❤️ using React Router.
+## About
+
+Nanny.Services is a responsive web application for discovering babysitters. Families can browse nanny profiles, use filters to narrow the list, and create an account to manage a personal favorites list.
+
+## Features
+
+- **Home:** introduction to the service and a call to explore nanny profiles.
+- **Nannies:** browse profiles, sort by name or rating, filter by hourly price, and load more results in batches.
+- **Nanny profiles:** view experience, location, hourly rate, characteristics, and parent reviews.
+- **Favorites:** save and remove profiles; favorites are associated with the signed-in Firebase user and persist across visits.
+- **Account access:** register, log in, and log out with Firebase Authentication.
+- **Appointment request:** open a form from a nanny profile, with required-field validation.
+- **Responsive layout:** designed for desktop, tablet, and mobile screens.
+
+## Tech stack
+
+| Area                 | Technologies                                        |
+| -------------------- | --------------------------------------------------- |
+| UI                   | React, TypeScript, React Router                     |
+| Styling              | Tailwind CSS, shadcn/ui, Base UI                    |
+| Forms and validation | React Hook Form, Yup, `@hookform/resolvers`         |
+| Backend services     | Firebase Authentication, Firebase Realtime Database |
+| Build tooling        | Vite                                                |
+
+## Design
+
+The interface follows the supplied [Figma layout](https://www.figma.com/design/IHpBKANkGCyEq0aEZXJdKp/Nanny-Sevices--Copy-?node-id=0-1&p=f&t=iWbdGWFRpaJipTMw-0), with responsive adaptations for smaller screens.
+
+## Getting started
+
+### Requirements
+
+- Node.js (LTS recommended)
+- npm
+- A Firebase project with Authentication and Realtime Database enabled
+
+### Install and run
+
+```bash
+npm install
+npm run dev
+```
+
+Vite prints the local development URL in the terminal when the server starts.
+
+### Available scripts
+
+| Command             | Purpose                                        |
+| ------------------- | ---------------------------------------------- |
+| `npm run dev`       | Start the development server                   |
+| `npm run typecheck` | Generate route types and run TypeScript checks |
+| `npm run build`     | Create the production build                    |
+| `npm run start`     | Serve the production build                     |
+
+## Firebase setup
+
+The Firebase app is initialized in `app/lib/firebase.ts`. Configure it with your Firebase project settings, enable the sign-in methods used by the app, and populate the Realtime Database with nanny records. Keep production credentials and database security rules private and appropriately restricted.
+
+Nanny records should include the fields consumed by the application: `name`, `avatar_url`, `birthday`, `experience`, `reviews`, `education`, `kids_age`, `price_per_hour`, `location`, `about`, `characters`, and `rating`.
+
+## Main routes
+
+| Route        | Description                      |
+| ------------ | -------------------------------- |
+| `/`          | Home page                        |
+| `/nannies`   | Browse and filter nanny profiles |
+| `/favorites` | Signed-in user's saved profiles  |
