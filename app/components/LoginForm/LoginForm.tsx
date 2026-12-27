@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Controller, useForm } from "react-hook-form";
-import * as z from "zod";
+import * as yup from "yup";
 import { toast } from "sonner";
 import { Eye, EyeOff } from "lucide-react";
 import { Button } from "~/components/ui/button";
@@ -11,21 +11,21 @@ import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { loginUser } from "~/lib/api";
 
-const formSchema = z.object({
-  email: z.string().trim().min(1, "Email is required.").email("Enter a valid email address."),
-  password: z.string().min(6, "Password must be at least 6 characters.").max(20, "Password must be at most 20 characters."),
+const formSchema = yup.object({
+  email: yup.string().trim().required("Email is required.").email("Enter a valid email address."),
+  password: yup.string().required("Password is required.").min(6, "Password must be at least 6 characters.").max(20, "Password must be at most 20 characters."),
 });
 
 export default function LoginForm() {
   const [open, setOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<yup.InferType<typeof formSchema>>({
+    resolver: yupResolver(formSchema),
     mode: "onChange",
     defaultValues: { email: "", password: "" },
   });
 
-  async function onSubmit(data: z.infer<typeof formSchema>) {
+  async function onSubmit(data: yup.InferType<typeof formSchema>) {
     try {
       const user = await loginUser(data.email, data.password);
       toast.success(`Welcome back${user.displayName ? `, ${user.displayName}` : ""}!`);

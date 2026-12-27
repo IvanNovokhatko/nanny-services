@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useLocation } from "react-router";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Controller, useForm } from "react-hook-form";
-import * as z from "zod";
+import * as yup from "yup";
 import { toast } from "sonner";
 import { Eye, EyeOff } from "lucide-react";
 import { Button } from "~/components/ui/button";
@@ -12,23 +12,23 @@ import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { registerUser } from "~/lib/api";
 
-const formSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters.").max(16, "Name must be at most 16 characters."),
-  email: z.string().trim().min(1, "Email is required.").email("Enter a valid email address."),
-  password: z.string().min(6, "Password must be at least 6 characters.").max(20, "Password must be at most 20 characters."),
+const formSchema = yup.object({
+  name: yup.string().trim().required("Name is required.").min(2, "Name must be at least 2 characters.").max(16, "Name must be at most 16 characters."),
+  email: yup.string().trim().required("Email is required.").email("Enter a valid email address."),
+  password: yup.string().required("Password is required.").min(6, "Password must be at least 6 characters.").max(20, "Password must be at most 20 characters."),
 });
 
 export default function RegistrationForm() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<yup.InferType<typeof formSchema>>({
+    resolver: yupResolver(formSchema),
     mode: "onChange",
     defaultValues: { name: "", email: "", password: "" },
   });
 
-  async function onSubmit(data: z.infer<typeof formSchema>) {
+  async function onSubmit(data: yup.InferType<typeof formSchema>) {
     try {
       await registerUser(data.email, data.password, data.name);
       toast.success(`Welcome, ${data.name}! Your account has been created.`);

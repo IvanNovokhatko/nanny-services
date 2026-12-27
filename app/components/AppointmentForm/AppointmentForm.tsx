@@ -1,7 +1,7 @@
 import type { Nanny } from "~/types/nanny";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { Controller, useForm } from "react-hook-form";
-import * as z from "zod";
+import * as yup from "yup";
 import { toast } from 'sonner';
 import { Button } from "~/components/ui/button";
 import {
@@ -29,43 +29,14 @@ import { Label } from "~/components/ui/label";
 
 const phoneRegex = /^([+]?[\s0-9]+)?(\d{3}|[(]?[0-9]+[)])?([-]?[\s]?[0-9])+$/;
 
-const formSchema = z.object({
-  name: z
-    .string()
-    .min(2, "Name must be at least 2 characters.")
-    .max(16, "Namme must be at most 16 characters."),
-  phone: z
-    .string()
-    .min(9, "Phone number is too short.")
-    .max(13, "Phone number is too long.")
-    .regex(phoneRegex, "Invalid phone number format."),
-  address: z
-    .string()
-    .trim()
-    .min(1, "Address is required.")
-    .max(60, "Address must be at most 60 characters."),
-  age: z
-    .string()
-    .min(1, "Child's age is required.")
-    .regex(/^\d+$/, "Child's age must be a whole number.")
-    .transform(Number)
-    .pipe(
-      z.number()
-        .int("Child's age must be a whole number.")
-        .min(0, "Child's age must be at least 0.")
-        .max(13, "Child's age must be at most 13.")
-    ),
-  meetingTime: z.string().time({ message: "Please select a valid time." }),
-  email: z
-    .string()
-    .trim()
-    .min(1, "Email is required.")
-    .email("Enter a valid email address."),
-  comment: z
-    .string()
-    .trim()
-    .min(6, "Comment must be at least 6 characters.")
-    .max(300, "Comment is too long."),
+const formSchema = yup.object({
+  name: yup.string().required("Name is required.").min(2, "Name must be at least 2 characters.").max(16, "Name must be at most 16 characters."),
+  phone: yup.string().required("Phone number is required.").min(9, "Phone number is too short.").max(13, "Phone number is too long.").matches(phoneRegex, "Invalid phone number format."),
+  address: yup.string().trim().required("Address is required.").max(60, "Address must be at most 60 characters."),
+  age: yup.string().required("Child's age is required.").matches(/^\d+$/, "Child's age must be a whole number.").test("age-range", "Child's age must be between 0 and 13.", (value) => value === undefined || value === "" || Number(value) <= 13),
+  meetingTime: yup.string().required("Meeting time is required.").matches(/^([01]\d|2[0-3]):[0-5]\d$/, "Please select a valid time."),
+  email: yup.string().trim().required("Email is required.").email("Enter a valid email address."),
+  comment: yup.string().trim().required("Comment is required.").min(6, "Comment must be at least 6 characters.").max(300, "Comment is too long."),
 })
 
 interface AppointmentFormProps {
@@ -81,8 +52,8 @@ const TIME_SLOTS = [
 
 export default function AppointmentForm({ nanny }: AppointmentFormProps) {
 
-  const form = useForm<z.input<typeof formSchema>, unknown, z.output<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<yup.InferType<typeof formSchema>>({
+    resolver: yupResolver(formSchema),
     mode: "onChange",
     defaultValues: {
       name: "",
@@ -95,7 +66,7 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
     },
   })
 
-  function onSubmit(data: z.output<typeof formSchema>) {
+  function onSubmit(data: yup.InferType<typeof formSchema>) {
     toast.success("You succesfully submitted the data!");
     console.log(data);
     form.reset();
