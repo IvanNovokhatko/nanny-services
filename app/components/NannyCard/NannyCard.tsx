@@ -73,7 +73,7 @@ export default function NannyCard({ nanny }: NannyCardProps) {
 
                             <p>Price / 1 hour: <span className="text-green">{nanny.price_per_hour}$</span></p>
 
-                            <button type="button" onClick={handleFavoriteToggle} aria-label={favoriteIds.includes(nanny.id ?? "") ? "Remove from favorites" : "Add to favorites"} aria-pressed={favoriteIds.includes(nanny.id ?? "")} className={`ml-8 max-laptop:ml-2 max-tablet:ml-auto max-mobile:ml-auto transition-colors duration-250 ease-in-out ${favoriteIds.includes(nanny.id ?? "") ? "text-tomato" : "hover:text-tomato focus:text-tomato"}`}>
+                            <button type="button" onClick={handleFavoriteToggle} aria-label={favoriteIds.includes(nanny.id ?? "") ? "Remove from favorites" : "Add to favorites"} aria-pressed={favoriteIds.includes(nanny.id ?? "")} className={`ml-8 max-laptop:ml-2 max-tablet:ml-auto max-mobile:ml-auto transition-colors duration-250 ease-in-out ${favoriteIds.includes(nanny.id ?? "") ? "text-tomato" : "hover:text-tomato focus:text-tomato active:text-tomato"}`}>
                                 <Icon name={favoriteIds.includes(nanny.id ?? "") ? "icon-heart-filled" : "icon-heart"} className="w-[26px] h-[26px]" />
                             </button>
                         </div>
@@ -99,7 +99,7 @@ export default function NannyCard({ nanny }: NannyCardProps) {
 
                     <p className="mt-6 text-main/50 font-normal leading-[1.25] max-tablet:mt-5 max-mobile:mt-4 max-mobile:text-sm">{nanny.about}</p>
 
-                    {!expanded && <button type="button" onClick={() => setExpanded(true)} className="mt-[14px] underline decoration-skip-ink-none max-mobile:text-sm">Read more</button>}
+                    {!expanded && <button type="button" onClick={() => setExpanded(true)} className="mt-[14px] underline decoration-skip-ink-none max-mobile:text-sm hover:opacity-80 focus:opacity-80 active:opacity-80">Read more</button>}
 
                     <div className={`grid transition-[grid-template-rows] duration-250 ease-out ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                         <div className="overflow-hidden">

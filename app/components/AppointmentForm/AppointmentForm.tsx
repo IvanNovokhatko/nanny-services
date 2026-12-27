@@ -108,12 +108,12 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
                 form.reset();
             }
         }}>
-          <DialogTrigger render={<Button variant="default" className="flex justify-center items-center mt-12 w-full max-w-[215px] h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato transition-colors duration-250 ease-in-out rounded-[30px]">Make an appointment</Button>} />
-          <DialogContent className="w-150 sm:max-w-none max-h-[90vh] overflow-y-auto no-scrollbar">
-            <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-10">
+          <DialogTrigger render={<Button variant="default" className="flex justify-center items-center mt-12 w-full max-w-[215px] h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato active:bg-bg-secondary active:text-tomato active:border-tomato transition-colors duration-250 ease-in-out rounded-[30px]">Make an appointment</Button>} />
+          <DialogContent className="w-150 sm:max-w-none max-h-[90vh] overflow-y-auto no-scrollbar max-mobile:w-[calc(100%-2rem)] max-mobile:gap-6 max-mobile:rounded-[24px] max-mobile:p-6">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-10 max-mobile:gap-6">
             <DialogHeader>
-              <DialogTitle>Make an appointment with a babysitter</DialogTitle>
-              <DialogDescription className="w-full max-w-[472px]">
+              <DialogTitle className="max-mobile:text-[28px]/[1.2]">Make an appointment with a babysitter</DialogTitle>
+              <DialogDescription className="w-full max-w-[472px] max-mobile:text-sm">
                 Arranging a meeting with a caregiver for your child is the first step to creating a safe and comfortable environment. Fill out the form below so we can match you with the perfect care partner.
               </DialogDescription>
             </DialogHeader>
@@ -127,14 +127,14 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
             </div>
             <FieldGroup>
               
-              <div className="flex gap-2">
+              <div className="flex gap-2 max-mobile:flex-col">
                 <Controller
                   name="address"
                   control={form.control}
                   render={({ field, fieldState }) => (
                    <Field data-invalid={fieldState.invalid}>
                     <Label htmlFor="address" className="sr-only">Address</Label>
-                      <Input {...field} id="address" name="address" defaultValue="" aria-invalid={fieldState.invalid} placeholder="Address" className="max-w-[232px]" />
+                      <Input {...field} id="address" name="address" defaultValue="" aria-invalid={fieldState.invalid} placeholder="Address" className="max-w-[232px] max-mobile:max-w-none" />
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
                       )}
@@ -148,7 +148,7 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
                   render={({ field, fieldState }) => (
                    <Field data-invalid={fieldState.invalid}>
                     <Label htmlFor="phone" className="sr-only">Phone</Label>
-                      <Input {...field} type="tel" id="phone" name="phone" defaultValue="+380" aria-invalid={fieldState.invalid} autoComplete="tel" className="max-w-[232px]" />
+                      <Input {...field} type="tel" id="phone" name="phone" defaultValue="+380" aria-invalid={fieldState.invalid} autoComplete="tel" className="max-w-[232px] max-mobile:max-w-none" />
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
                       )}
@@ -158,14 +158,14 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
                 
               </div>
               
-              <div className="flex gap-2">
+              <div className="flex gap-2 max-mobile:flex-col">
                 <Controller
                   name="age"
                   control={form.control}
                   render={({ field, fieldState }) => (
                    <Field data-invalid={fieldState.invalid}>
                     <Label htmlFor="age" className="sr-only">Child's age</Label>
-                      <Input {...field} type="number" min={0} max={13} step={1} id="age" name="age" aria-invalid={fieldState.invalid} placeholder="Child's age" className="max-w-[232px] py-4" />
+                      <Input {...field} type="number" min={0} max={13} step={1} id="age" name="age" aria-invalid={fieldState.invalid} placeholder="Child's age" className="max-w-[232px] py-4 max-mobile:max-w-none" />
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
                       )}
@@ -180,7 +180,7 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
                     <Field data-invalid={fieldState.invalid}>
                       <Label htmlFor="meetingTime" className="sr-only">Meeting time</Label>
                       <Select name={field.name} value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger id="meetingTime" aria-invalid={fieldState.invalid} className="w-full max-w-[232px] data-[size=default]:h-[52px] px-[18px] rounded-[12px] border border-main/10 bg-transparent text-base text-main shadow-none outline-none hover:border-main focus:border-main focus:outline-none focus:ring-0 focus:border-main/10 focus-visible:outline-none [&>svg:last-child]:hidden">
+                        <SelectTrigger id="meetingTime" aria-invalid={fieldState.invalid} className="w-full max-w-[232px] data-[size=default]:h-[52px] px-[18px] rounded-[12px] border border-main/10 bg-transparent text-base text-main shadow-none outline-none hover:border-main focus:border-main focus:outline-none focus:ring-0 focus:border-main/10 focus-visible:outline-none active:border-main [&>svg:last-child]:hidden max-mobile:max-w-none">
                           <SelectValue placeholder="00:00" />
                           <Clock className="w-5 h-5 size-5 text-main shrink-0" />
                         </SelectTrigger>
@@ -210,7 +210,7 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
                                   <SelectItem
                                     key={slot.value}
                                     value={slot.value}
-                                    className="justify-center px-0 py-0 text-center text-base font-medium text-main/30 hover:text-main focus:bg-transparent focus:text-main data-[state=checked]:text-main data-checked:text-main cursor-pointer transition-colors duration-250 ease-in-out"
+                                    className="justify-center px-0 py-0 text-center text-base font-medium text-main/30 hover:text-main focus:bg-transparent focus:text-main active:text-main data-[state=checked]:text-main data-checked:text-main cursor-pointer transition-colors duration-250 ease-in-out"
                                   >
                                     <span className="flex w-full justify-center gap-4">
                                       <span>{hour}</span>
@@ -277,7 +277,7 @@ export default function AppointmentForm({ nanny }: AppointmentFormProps) {
               />
               
             </FieldGroup>
-            <Button type="submit" className="flex w-full justify-center items-center h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato transition-colors duration-250 ease-in-out">Send</Button>
+            <Button type="submit" className="flex w-full justify-center items-center h-12 text-bg-secondary leading-[1.25] bg-tomato border border-transparent rounded-[30px] hover:bg-bg-secondary hover:text-tomato hover:border-tomato focus:bg-bg-secondary focus:text-tomato focus:border-tomato active:bg-bg-secondary active:text-tomato active:border-tomato transition-colors duration-250 ease-in-out">Send</Button>
             </form>
           </DialogContent>
       </Dialog>
